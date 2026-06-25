@@ -1,0 +1,35 @@
+{
+  "name": "ramp-pocket-arcade",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Ramp Pocket Arcade — a village of finance games. Nuxt owns the DOM, TresJS owns the 3D.",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.11.3",
+    "@tresjs/cientos": "^5.8.1",
+    "@tresjs/nuxt": "^5.6.3",
+    "@upstash/redis": "^1.34.3",
+    "@vueuse/nuxt": "^14.3.0",
+    "class-variance-authority": "^0.7.1",
+    "motion-v": "^2.3.0",
+    "nuxt": "^4.0.0",
+    "pinia": "^3.0.0",
+    "tachyons": "^4.12.0",
+    "three": "^0.184.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.184.0",
+    "@unocss/nuxt": "^66.7.2",
+    "typescript": "^5.7.0",
+    "vue-tsc": "^2.2.0"
+  }
+}

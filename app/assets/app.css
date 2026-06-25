@@ -1,0 +1,56 @@
+/* Light theme — the arcade's baseline. Paper-bright, ink text, accent as the
+   pop. The 3D world clears to the same paper so canvas and DOM read as one. */
+
+:root {
+  --accent: #b6e000;        /* skate lime, slightly deepened so it reads on paper */
+  --accent-ink: #14131a;    /* text that sits ON an accent fill */
+  --accent-text: color-mix(in oklab, var(--accent) 62%, #14131a); /* accent as readable text on paper */
+  --paper: #f4f5f1;         /* page background */
+  --surface: #ffffff;       /* cards / panels */
+  --ink: #16151c;           /* primary text */
+  --ink-soft: #5b5a66;      /* secondary text */
+  --line: #e3e3dd;          /* hairline borders */
+  --bg: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #__nuxt {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body { overflow: hidden; touch-action: none; }
+
+/* Accent eases between games instead of cutting. */
+:root { transition: --accent 420ms ease, --accent-ink 420ms ease; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #b6e000; }
+@property --accent-ink { syntax: '<color>'; inherits: true; initial-value: #14131a; }
+
+/* ---- Nuxt page transition: the DOM (Hud/picker) track ---- */
+.view-enter-active, .view-leave-active {
+  transition: opacity 360ms ease, transform 360ms cubic-bezier(.2,.8,.2,1);
+}
+.view-enter-from { opacity: 0; transform: translateY(14px) scale(.985); }
+.view-leave-to { opacity: 0; transform: translateY(-10px) scale(1.01); }
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 280ms cubic-bezier(.2,.9,.2,1); }
+
+@keyframes shake {
+  0%,100% { transform: translate(0,0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(3px, 1px); }
+}
+.shake { animation: shake 260ms ease; }
